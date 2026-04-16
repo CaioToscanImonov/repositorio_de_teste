@@ -1,0 +1,127 @@
+<IfModule mod_rewrite.c>
+
+    RewriteEngine On
+
+
+
+
+
+
+
+    RewriteRule ^/?$ home.php [NC,L]
+
+    RewriteRule ^inicio/?$ home.php [NC,L]
+
+    RewriteRule ^home/?$ home.php [NC,L]
+
+    RewriteRule ^cidade-aruna/?$ urbi.php [NC,L]
+
+    RewriteRule ^contato/?$ contato.php [NC,L]
+
+    RewriteRule ^quem-somos/?$ quem-somos.php [NC,L]
+
+    RewriteRule ^encontrar/?$ encontrar.php [NC,L]
+
+    RewriteRule ^anuncie/?$ anuncie.php [NC,L]
+
+    RewriteRule ^simuladores/?$ simuladores.php [NC,L]
+
+    RewriteRule ^cadastro/?$ cadastro.php [NC,L]
+
+    RewriteRule ^obrigado/?$ obrigado.php [NC,L]
+
+    RewriteRule ^blog/?$ blog.php [NC,L]
+
+    RewriteRule ^ecogarden/?$ ecogarden.php [NC,L]
+
+    RewriteRule ^promocoes/?$ promocoes.php [NC,L]
+
+    RewriteRule ^destaques/?$ destaques.php [NC,L]
+
+    RewriteRule ^promocoes-venda/?$ promocoesvenda.php [NC,L]
+
+    RewriteRule ^promocoes-locacao/?$ promocoeslocacao.php [NC,L]
+
+    RewriteRule ^programa-casa-verde-amarela/?$ mcmv.php [NC,L]
+
+    RewriteRule ^detalhes-do-imovel\.asp/?$ detalhes-do-imovel.php [NC,L]
+
+    RewriteRule ^siteaplicarmaps/?$ sitemap/sitemap.php [NC,L]
+
+    RewriteRule ^404/?$ 404.php [NC,L]
+
+
+
+    ErrorDocument 404 /404.php
+
+
+
+    RewriteRule ^ficha-cadastral-fiadores/([a-z0-9-]+)?$ ficha-cadastral-fiadores.php?codigo=$1 [NC,L]
+
+    RewriteRule ^ficha-cadastral-fiadores-teste/([a-z0-9-]+)?$ ficha-cadastral-fiadores-teste.php?codigo=$1 [NC,L]
+
+    RewriteRule ^ficha-cadastral-locatario-e-conjuge/([a-z0-9-]+)?$ ficha-cadastral-locatario-e-conjuge.php?codigo=$1 [NC,L]  
+
+
+
+    RewriteRule ^busca/blog/([a-z0-9-]+)/?$ blog-busca.php?categoria=$1 [NC,L]
+
+    RewriteRule ^blog/([a-z0-9-]+)/([0-9]+)/?$ blog-interna.php?titblog=$1&idblog=$2 [NC,L]
+
+    RewriteRule ^lancamentos/([0-9]+)/?$ lancamentos/index.php?p=$1 [NC,L]
+
+    RewriteRule ^empreendimento/([0-9]+)/([a-z0-9-]+)/?$ lancamentos/empreendimento-interna.php?id=$1&titulo=$2 [NC,L]
+
+    RewriteRule ^imovel/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/([0-9]+)/?$ detalhes-do-imovel.php?id=$6&nome=$1&nome2=$2&nome2=$3&nome3=$4 [NC,L]
+
+    RewriteRule ^filtro/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/?$ resultado-busca.php?cat1=$1&cat3=$2&cidade=$3&bairro=$4&valormedio=$5&codigo=$6&quartos=$7&suites=$8&p=$9 [NC,L]
+
+    RewriteRule ^filtro-teste/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/?$ resultado-busca-teste.php?cat1=$1&cat3=$2&cidade=$3&bairro=$4&valormedio=$5&codigo=$6&quartos=$7&suites=$8&p=$9 [NC,L]
+
+    RewriteRule ^filtrocomercio/([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/?$ resultado-busca3.php?cat1=$1&cat3=$2&comercio=$3 [NC,L]
+
+    RewriteRule ^promocoes/([0-9]+)/?$ promocoes.php?p=$1 [NC,L]
+
+    RewriteRule ^destaques/([0-9]+)/?$ destaques.php?p=$1 [NC,L]
+
+    RewriteRule ^promocoes-venda/([0-9]+)/?$ promocoesvenda.php?p=$1 [NC,L]
+
+    RewriteRule ^promocoes-locacao/([0-9]+)/?$ promocoeslocacao.php?p=$1 [NC,L]
+
+    RewriteRule ^imoveis/([a-z0-9-]+)/([a-z0-9-]+)/([0-9]+)/([0-9]+)/([0-9]+)/?$ resultado-busca2.php?cat1nome=$1&cat3descricao=$2&cat3=$3&cat1=$4&p=$5 [NC,L]
+
+    RewriteRule ^buscacodigo/([0-9]+)/?$ resultado-da-busca-codigo.php?codigo=$1 [NC,L]
+
+    RewriteRule ^empreendimento/([a-z0-9-]+)/([0-9]+)/?$ empreendimento/empreendimento.php?nome=$1&id=$2 [NC,L]
+
+</IfModule>
+
+# Enable compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/plain
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/xml
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE application/xml
+  AddOutputFilterByType DEFLATE application/xhtml+xml
+  AddOutputFilterByType DEFLATE application/rss+xml
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/x-javascript
+</IfModule>
+
+# Enable browser caching
+<IfModule mod_expires.c>
+  ExpiresActive on
+  ExpiresByType image/jpg "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/gif "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/pdf "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType application/x-javascript "access plus 1 month"
+  ExpiresByType application/x-shockwave-flash "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresDefault "access plus 2 days"
+</IfModule>
